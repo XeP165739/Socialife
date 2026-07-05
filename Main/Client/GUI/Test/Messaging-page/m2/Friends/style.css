@@ -104,8 +104,11 @@ body {
 
 /* Friends Panel Area */
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 =======
+=======
+>>>>>>> 2f4e430 (feat: add messaging page with sidebar, mobile navigation, and chat functionality)
 .friends-main {
   flex-grow: 1;
   padding: 32px;
@@ -204,7 +207,10 @@ body {
   background-color: #0084ff;
   color: #ffffff;
 }
+<<<<<<< HEAD
 >>>>>>> James
+=======
+>>>>>>> 2f4e430 (feat: add messaging page with sidebar, mobile navigation, and chat functionality)
 
 /* Mobile Nav Styles - Invisible on Desktop */
 .mobile-bottom-nav {
@@ -215,6 +221,13 @@ body {
    MOBILE MEDIA QUERY BREAKPOINT
    ========================================================================== */
 @media (max-width: 768px) {
+<<<<<<< HEAD
+=======
+  .sidebar {
+    display: none; /* Hide Desktop side configurations */
+  }
+
+>>>>>>> 2f4e430 (feat: add messaging page with sidebar, mobile navigation, and chat functionality)
   .friends-main {
     padding: 20px 16px 90px 16px !important; /* Extra bottom spacing so content clears navbar */
     width: 100%;
@@ -277,4 +290,8 @@ body {
     min-width: 10px;
     text-align: center;
   }
+<<<<<<< HEAD
 } 
+=======
+}
+>>>>>>> 2f4e430 (feat: add messaging page with sidebar, mobile navigation, and chat functionality)
