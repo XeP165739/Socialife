@@ -106,10 +106,15 @@ body {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 =======
 =======
 >>>>>>> 2f4e430 (feat: add messaging page with sidebar, mobile navigation, and chat functionality)
+=======
+
+=======
+>>>>>>> 690a920 (feat: add messaging page with sidebar, mobile navigation, and chat functionality)
 .friends-main {
   flex-grow: 1;
   padding: 32px;
@@ -209,12 +214,16 @@ body {
   color: #ffffff;
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> James
 =======
 >>>>>>> 2f4e430 (feat: add messaging page with sidebar, mobile navigation, and chat functionality)
 =======
 
 >>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
+=======
+>>>>>>> bd6205b (feat: add messaging page with sidebar, mobile navigation, and chat functionality)
+>>>>>>> 690a920 (feat: add messaging page with sidebar, mobile navigation, and chat functionality)
 
 /* Mobile Nav Styles - Invisible on Desktop */
 .mobile-bottom-nav {
@@ -227,14 +236,21 @@ body {
 @media (max-width: 768px) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 690a920 (feat: add messaging page with sidebar, mobile navigation, and chat functionality)
 =======
   .sidebar {
     display: none; /* Hide Desktop side configurations */
   }
 
+<<<<<<< HEAD
 >>>>>>> 2f4e430 (feat: add messaging page with sidebar, mobile navigation, and chat functionality)
 =======
 >>>>>>> 6b45ffa (Refactor messaging page layout and styles; remove unused scripts and styles)
+=======
+>>>>>>> bd6205b (feat: add messaging page with sidebar, mobile navigation, and chat functionality)
+>>>>>>> 690a920 (feat: add messaging page with sidebar, mobile navigation, and chat functionality)
   .friends-main {
     padding: 20px 16px 90px 16px !important; /* Extra bottom spacing so content clears navbar */
     width: 100%;
@@ -299,6 +315,7 @@ body {
   }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 } 
 =======
 }
@@ -306,3 +323,9 @@ body {
 =======
 } 
 >>>>>>> 6b45ffa (Refactor messaging page layout and styles; remove unused scripts and styles)
+=======
+} 
+=======
+}
+>>>>>>> bd6205b (feat: add messaging page with sidebar, mobile navigation, and chat functionality)
+>>>>>>> 690a920 (feat: add messaging page with sidebar, mobile navigation, and chat functionality)
