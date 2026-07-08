@@ -63,9 +63,22 @@ export async function initHome(params) {
         timeline: getId("timeline-icon")
     };
 
+<<<<<<< HEAD
     id.message.addEventListener('click', async () => {
         const message_module = await import(`../js/message.js?v=${Date.now()}`);
         message_module.initMess();
     });
 >>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
+=======
+    const initModule = (id, filename) => {
+        id.addEventListener('click', async (e) => {
+            e.preventDefault();
+            const module = await import(`../js/${filename}?v=${Date.now()}`);
+            module.init();
+        });
+    };
+
+    initModule(id.message, 'message.js');
+    initModule(id.timeline, 'timeline.js');
+>>>>>>> 71ffb7f (Refactor messaging and timeline features: update HTML structure, enhance CSS styles, and streamline JavaScript module imports)
 }

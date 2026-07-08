@@ -37,6 +37,7 @@
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 .conv-search img{
     width: 15px;
     height: 15px;
@@ -46,6 +47,11 @@
     opacity: 0.6;
     color: var(--text-muted);
 >>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
+=======
+.conv-search img{
+    width: 15px;
+    height: 15px;
+>>>>>>> 71ffb7f (Refactor messaging and timeline features: update HTML structure, enhance CSS styles, and streamline JavaScript module imports)
 }
 
 .conv-search input {

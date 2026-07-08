@@ -800,6 +800,7 @@
    ========================================================= */
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 =======
 .timeline-main {
@@ -899,6 +900,9 @@
   margin-top: 6px;
 }
 >>>>>>> dbc8bba (Added the Timeline page also connects it with the Home page)
+=======
+
+>>>>>>> 71ffb7f (Refactor messaging and timeline features: update HTML structure, enhance CSS styles, and streamline JavaScript module imports)
 
 @media (max-width: 900px) {
   .timeline-main { margin-left: 220px; margin-right: 240px; }

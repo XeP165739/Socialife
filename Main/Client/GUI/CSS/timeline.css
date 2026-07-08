@@ -67,9 +67,22 @@
     flex-shrink: 0;
 }
 
+<<<<<<< HEAD
 .notif-avatar-wrap img {
     height: 50px;
     width: 50px;
+=======
+.notif-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: block;
+}
+
+.notif-avatar svg,
+.notif-avatar img {
+    display: block;
+>>>>>>> 71ffb7f (Refactor messaging and timeline features: update HTML structure, enhance CSS styles, and streamline JavaScript module imports)
     border-radius: 50%;
 }
 
@@ -86,6 +99,7 @@
     justify-content: center;
 }
 
+<<<<<<< HEAD
 .notif-badge-icon.liked {
     background-image: url("../images/icon/liked.png");
     background-size: contain;     /* Forces the image to fit inside the 21x21 box */
@@ -98,6 +112,14 @@
     background-size: contain;     /* Forces the image to fit inside the 21x21 box */
     background-repeat: no-repeat; /* Prevents the image from tiling */
     background-position: center;  /* Centers it nicely */
+=======
+.notif-badge-icon.like {
+    background: var(--link-blue);
+}
+
+.notif-badge-icon.comment {
+    background: #3BB273;
+>>>>>>> 71ffb7f (Refactor messaging and timeline features: update HTML structure, enhance CSS styles, and streamline JavaScript module imports)
 }
 
 .notif-body {
