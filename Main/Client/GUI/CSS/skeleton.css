@@ -3,18 +3,26 @@
     background: linear-gradient(180deg, var(--sidebar-blue) 0%, var(--sidebar-blue-dark) 100%);
     color: white;
 <<<<<<< HEAD
+<<<<<<< HEAD
     padding: 24px 28px;
 =======
     padding: 24px 24px 28px;
 >>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
+=======
+    padding: 24px 28px;
+>>>>>>> 10a7328 (Implement login and signup pages: add HTML structure, styles, and functionality for user authentication)
     display: flex;
     flex-direction: column;
     overflow: hidden;
     position: fixed;
 <<<<<<< HEAD
+<<<<<<< HEAD
     gap: 20px;
 =======
 >>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
+=======
+    gap: 20px;
+>>>>>>> 10a7328 (Implement login and signup pages: add HTML structure, styles, and functionality for user authentication)
     top: 0;
     left: 0;
     max-width: 300px;
@@ -25,16 +33,20 @@
 
 .logo {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     width: 34px;
     aspect-ratio: 1/1;
     border-radius: 8px;
     background: white;
 >>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
+=======
+>>>>>>> 10a7328 (Implement login and signup pages: add HTML structure, styles, and functionality for user authentication)
     color: var(--sidebar-blue-dark);
     display: flex;
     align-items: center;
     justify-content: center;
+<<<<<<< HEAD
 <<<<<<< HEAD
     z-index: 1;
     overflow: hidden;
@@ -48,6 +60,14 @@
     margin-bottom: 28px;
     z-index: 1;
 >>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
+=======
+    z-index: 1;
+    overflow: hidden;
+}
+
+.logo img {
+    height: 55px;
+>>>>>>> 10a7328 (Implement login and signup pages: add HTML structure, styles, and functionality for user authentication)
 }
 
 .profile-block {
@@ -57,9 +77,12 @@
     text-align: center;
     z-index: 1;
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     margin-bottom: 24px;
 >>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
+=======
+>>>>>>> 10a7328 (Implement login and signup pages: add HTML structure, styles, and functionality for user authentication)
 }
 
 .avatar-ring {

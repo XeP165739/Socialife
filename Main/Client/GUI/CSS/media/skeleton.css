@@ -4,6 +4,7 @@
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     .logo img{
         height: 49px;
 =======
@@ -11,6 +12,10 @@
         height: 30px;
         width: 30px;
 >>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
+=======
+    .logo img{
+        height: 49px;
+>>>>>>> 10a7328 (Implement login and signup pages: add HTML structure, styles, and functionality for user authentication)
     }
 
     .nav-item {
@@ -28,6 +33,7 @@
 
 @media (max-width: 768px) {
 <<<<<<< HEAD
+<<<<<<< HEAD
     ::-webkit-scrollbar {
         display: none;
     }
@@ -37,6 +43,12 @@
         display: none;
     } */
 >>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
+=======
+    ::-webkit-scrollbar {
+        display: none;
+    }
+    
+>>>>>>> 10a7328 (Implement login and signup pages: add HTML structure, styles, and functionality for user authentication)
     .sidebar {
         max-width: 100%;
         width: 100%;
@@ -46,6 +58,7 @@
         gap: 10px;
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
     .logo img{
         align-self: center;
@@ -57,17 +70,29 @@
         height: 25px;
         width: 25px;
 >>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
+=======
+    .logo img{
+        align-self: center;
+        height: 32px;
+        width: 32px;
+>>>>>>> 10a7328 (Implement login and signup pages: add HTML structure, styles, and functionality for user authentication)
         font-size: 14px;
         margin-bottom: 0;
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 10a7328 (Implement login and signup pages: add HTML structure, styles, and functionality for user authentication)
     .logo img:last-child {
         display: none;
     }
 
+<<<<<<< HEAD
 =======
 >>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
+=======
+>>>>>>> 10a7328 (Implement login and signup pages: add HTML structure, styles, and functionality for user authentication)
     .profile-block {
         flex-direction: row;
         margin-bottom: 0;
