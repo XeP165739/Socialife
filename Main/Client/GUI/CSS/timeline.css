@@ -106,6 +106,7 @@
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 .notif-badge-icon.liked {
     background-image: url("../images/icon/liked.png");
     background-size: contain;     /* Forces the image to fit inside the 21x21 box */
@@ -120,17 +121,24 @@
     background-position: center;  /* Centers it nicely */
 =======
 .notif-badge-icon.like {
+=======
+.notif-badge-icon.liked {
+>>>>>>> 830c11b (Update notification badge icons: rename classes for consistency and update HTML references)
     background-image: url("../images/icon/liked.png");
     background-size: contain;     /* Forces the image to fit inside the 21x21 box */
     background-repeat: no-repeat; /* Prevents the image from tiling */
     background-position: center;  /* Centers it nicely */
 }
 
+<<<<<<< HEAD
 .notif-badge-icon.comment {
 <<<<<<< HEAD
     background: #3BB273;
 >>>>>>> 71ffb7f (Refactor messaging and timeline features: update HTML structure, enhance CSS styles, and streamline JavaScript module imports)
 =======
+=======
+.notif-badge-icon.commented {
+>>>>>>> 830c11b (Update notification badge icons: rename classes for consistency and update HTML references)
     background-image: url("../images/icon/commented.png");
     background-size: contain;     /* Forces the image to fit inside the 21x21 box */
     background-repeat: no-repeat; /* Prevents the image from tiling */
