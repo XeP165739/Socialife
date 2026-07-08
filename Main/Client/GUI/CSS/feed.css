@@ -31,10 +31,14 @@
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 .post-header > img {
 =======
 .post-header img {
 >>>>>>> a9edf63 (Add new CSS files for feed and home layout, update global styles, and refactor saved posts structure)
+=======
+.post-header > img {
+>>>>>>> 50e1118 (Refactor post header structure, add action button, and update styles for improved layout and interactivity)
     width: 46px;
     height: 46px;
     border-radius: 50%;
@@ -42,6 +46,7 @@
     overflow: hidden;
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 .post-header > h2 {
     display: flex;
@@ -61,6 +66,21 @@
     display: flex;
     flex-direction: column;
 >>>>>>> a9edf63 (Add new CSS files for feed and home layout, update global styles, and refactor saved posts structure)
+=======
+.post-header > h2 {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.action-more > img {
+    height: 15px;
+    margin-bottom: auto;
+}
+
+.action-more > img:hover {
+    cursor: pointer;
+>>>>>>> 50e1118 (Refactor post header structure, add action button, and update styles for improved layout and interactivity)
 }
 
 .post-author {
