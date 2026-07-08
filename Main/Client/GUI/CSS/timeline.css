@@ -68,6 +68,7 @@
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 .notif-avatar-wrap img {
     height: 50px;
     width: 50px;
@@ -83,6 +84,11 @@
 .notif-avatar img {
     display: block;
 >>>>>>> 71ffb7f (Refactor messaging and timeline features: update HTML structure, enhance CSS styles, and streamline JavaScript module imports)
+=======
+.notif-avatar-wrap img {
+    height: 50px;
+    width: 50px;
+>>>>>>> ed740da (Update notification avatars and badge icons: replace SVGs with images, add new icon files for liked and commented notifications)
     border-radius: 50%;
 }
 
@@ -114,12 +120,22 @@
     background-position: center;  /* Centers it nicely */
 =======
 .notif-badge-icon.like {
-    background: var(--link-blue);
+    background-image: url("../images/icon/liked.png");
+    background-size: contain;     /* Forces the image to fit inside the 21x21 box */
+    background-repeat: no-repeat; /* Prevents the image from tiling */
+    background-position: center;  /* Centers it nicely */
 }
 
 .notif-badge-icon.comment {
+<<<<<<< HEAD
     background: #3BB273;
 >>>>>>> 71ffb7f (Refactor messaging and timeline features: update HTML structure, enhance CSS styles, and streamline JavaScript module imports)
+=======
+    background-image: url("../images/icon/commented.png");
+    background-size: contain;     /* Forces the image to fit inside the 21x21 box */
+    background-repeat: no-repeat; /* Prevents the image from tiling */
+    background-position: center;  /* Centers it nicely */
+>>>>>>> ed740da (Update notification avatars and badge icons: replace SVGs with images, add new icon files for liked and commented notifications)
 }
 
 .notif-body {
