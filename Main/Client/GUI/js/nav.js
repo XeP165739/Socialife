@@ -45,6 +45,11 @@ async function view_main(main_view, html, nav){
 >>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
             break;
         }
+        case 'saved' : {
+            main_view.innerHTML = html.saved;
+
+            break;
+        }
         case "friends": {
             main_view.innerHTML = html.friends;
 
@@ -92,6 +97,7 @@ async function fetchHtml() {
     try {
         const response = (async () => {
 <<<<<<< HEAD
+<<<<<<< HEAD
             const [profileRes, feedRes, suggestRes, savedRes, friendsRes, settingsRes] = await Promise.all([
                 fetch("./html/profile.html"),
                 fetch('./html/home-feed.html'),
@@ -115,21 +121,30 @@ async function fetchHtml() {
             return { profileDat, feedDat, suggestDat, savedDat, friendsDat, settingsDat};
 =======
             const [feedRes, suggestRes, freindsRes] = await Promise.all([
+=======
+            const [feedRes, suggestRes, savedRes, freindsRes] = await Promise.all([
+>>>>>>> 5e7a9d0 (Refactor file paths for images and styles, remove homepage, and add saved posts page)
                 fetch('./html/home-feed.html'),
                 fetch('./html/home-suggest.html'),
+                fetch('./html/saved.html'),
                 fetch('./html/friends.html')
             ]);
 
-            if(!feedRes.ok || !suggestRes.ok || !freindsRes.ok) throw new Error(`response failed: feed code ${feedRes.status} , suggest code ${suggestRes.status}, friends code ${freindsRes.status}`);
+            if(!feedRes.ok || !suggestRes.ok || !savedRes.ok || !freindsRes.ok) throw new Error(`response failed: \n> feed code ${feedRes.status} \n> suggest code ${suggestRes.status} \n> saved code ${savedRes.status} \n> friends code ${freindsRes.status}`);
 
-            const [feedDat, suggestDat, friendsDat] = await Promise.all([
+            const [feedDat, suggestDat, savedDat, friendsDat] = await Promise.all([
                 feedRes.text(),
                 suggestRes.text(),
+                savedRes.text(),
                 freindsRes.text()
             ]);
 
+<<<<<<< HEAD
             return {feedDat, suggestDat, friendsDat};
 >>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
+=======
+            return {feedDat, suggestDat, savedDat, friendsDat};
+>>>>>>> 5e7a9d0 (Refactor file paths for images and styles, remove homepage, and add saved posts page)
         });
 
         const data = await response();
@@ -144,6 +159,7 @@ async function fetchHtml() {
 =======
         html.feed = data.feedDat;
         html.suggest = data.suggestDat;
+        html.saved = data.savedDat;
         html.friends = data.friendsDat;
 >>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
     } catch (error) {
@@ -231,7 +247,7 @@ window.addEventListener("DOMContentLoaded", async () => {
     //will add clean up later...
 =======
     // initialize mone when opening
-    view_main(main_view, html, 'home');
+    view_main(main_view, html, 'saved');
 
     // safe listener
     const navListener = (id, view_name) => {
