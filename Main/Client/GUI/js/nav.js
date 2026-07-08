@@ -1,9 +1,14 @@
+<<<<<<< HEAD
 function getId(name) {
+=======
+function getId(name){
+>>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
     const val = document.getElementById(name)
     if (!val) throw new Error(`element id #${name} not found`);
     return val;
 }
 
+<<<<<<< HEAD
 async function nav_factory(main_view, html, nav, signal) {
     switch (nav) {
         case "profile": {
@@ -29,6 +34,15 @@ async function nav_factory(main_view, html, nav, signal) {
         case 'saved': {
             main_view.innerHTML = html.saved;
 
+=======
+async function view_main(main_view, html, nav){
+   switch(nav) {
+        case "home": {
+            main_view.innerHTML = html.feed + html.suggest;
+
+            const home_module = await import(`../js/home.js?v=${Date.now()}`);
+            home_module.initHome();
+>>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
             break;
         }
         case "friends": {
@@ -36,6 +50,7 @@ async function nav_factory(main_view, html, nav, signal) {
 
             break;
         }
+<<<<<<< HEAD
         case "settings": {
             main_view.innerHTML = html.settings;
 
@@ -49,16 +64,34 @@ async function nav_factory(main_view, html, nav, signal) {
             break;
         }
         default: {
+=======
+        default : {
+>>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
             console.error(`nav name not valid ${nav}`);
         }
     }
 }
 
+<<<<<<< HEAD
+=======
+// async function navFactory(main_view, html, nav){
+//     switch(nav) {
+//         case "home" : {
+//             return 
+//         }
+//         default : {
+//             console.error(`nav name not valid ${nav}`);
+//         }
+//     }
+// }
+
+>>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
 async function fetchHtml() {
     const html = {}
 
     try {
         const response = (async () => {
+<<<<<<< HEAD
             const [profileRes, feedRes, suggestRes, savedRes, friendsRes, settingsRes] = await Promise.all([
                 fetch("./html/profile.html"),
                 fetch('./html/home-feed.html'),
@@ -80,16 +113,39 @@ async function fetchHtml() {
             ]);
 
             return { profileDat, feedDat, suggestDat, savedDat, friendsDat, settingsDat};
+=======
+            const [feedRes, suggestRes, freindsRes] = await Promise.all([
+                fetch('./html/home-feed.html'),
+                fetch('./html/home-suggest.html'),
+                fetch('./html/friends.html')
+            ]);
+
+            if(!feedRes.ok || !suggestRes.ok || !freindsRes.ok) throw new Error(`response failed: feed code ${feedRes.status} , suggest code ${suggestRes.status}, friends code ${freindsRes.status}`);
+
+            const [feedDat, suggestDat, friendsDat] = await Promise.all([
+                feedRes.text(),
+                suggestRes.text(),
+                freindsRes.text()
+            ]);
+
+            return {feedDat, suggestDat, friendsDat};
+>>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
         });
 
         const data = await response();
 
+<<<<<<< HEAD
         html.profile = data.profileDat;
         html.home = data.feedDat + data.suggestDat;
         html.suggest = data.suggestDat;
         html.saved = data.savedDat;
         html.friends = data.friendsDat;
         html.settings = data.settingsDat;
+=======
+        html.feed = data.feedDat;
+        html.suggest = data.suggestDat;
+        html.friends = data.friendsDat;
+>>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
     } catch (error) {
         console.error(`Failed to load`, error);
         return;
@@ -99,16 +155,32 @@ async function fetchHtml() {
 }
 
 window.addEventListener("DOMContentLoaded", async () => {
+<<<<<<< HEAD
     let currentNavAbortController = null;
 
     const main_view = getId('main-content');
     const html = await fetchHtml();
 
     if (!html) {
+=======
+    const main_view = getId('main-content');
+
+    const id = {
+        home: getId("home-nav"),
+        saved: getId("saved-nav"),
+        settings: getId("settings-nav"),
+        freinds: getId("friends-nav"),
+        logout: getId("logout-nav")
+    }
+    const html = await fetchHtml();
+
+    if(!html) {
+>>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
         main_view.innerHTML = "<p style='color:red ; font-weight:bold;'>Content cannot load</p>";
         return;
     }
 
+<<<<<<< HEAD
     currentNavAbortController = new AbortController();
     nav_factory(main_view, html, 'home', currentNavAbortController.signal);
 
@@ -148,4 +220,22 @@ window.addEventListener("DOMContentLoaded", async () => {
     });
 
     //will add clean up later...
+=======
+    // initialize mone when opening
+    view_main(main_view, html, 'friends');
+
+    const addSafeListener = (element, event, callback) => {
+            if (element) element.addEventListener(event, callback);
+    };
+
+    addSafeListener(id.home, 'click', () => {
+        console.log("Activated home nav");
+        view_main(main_view, html, 'home');
+    });
+
+    addSafeListener(id.friends, 'click', () => {
+        console.log("Activated friends nav"); 
+        view_main(main_view, html, 'friends');
+    });
+>>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
 });

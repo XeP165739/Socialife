@@ -3,8 +3,14 @@
         max-width: 220px;
     }
 
+<<<<<<< HEAD
     .logo img{
         height: 49px;
+=======
+    .logo {
+        height: 30px;
+        width: 30px;
+>>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
     }
 
     .nav-item {
@@ -21,10 +27,16 @@
 }
 
 @media (max-width: 768px) {
+<<<<<<< HEAD
     ::-webkit-scrollbar {
         display: none;
     }
     
+=======
+    /* ::-webkit-scrollbar {
+        display: none;
+    } */
+>>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
     .sidebar {
         max-width: 100%;
         width: 100%;
@@ -34,18 +46,28 @@
         gap: 10px;
     }
 
+<<<<<<< HEAD
     .logo img{
         align-self: center;
         height: 32px;
         width: 32px;
+=======
+    .logo {
+        align-self: center;
+        height: 25px;
+        width: 25px;
+>>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
         font-size: 14px;
         margin-bottom: 0;
     }
 
+<<<<<<< HEAD
     .logo img:last-child {
         display: none;
     }
 
+=======
+>>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
     .profile-block {
         flex-direction: row;
         margin-bottom: 0;

@@ -36,9 +36,16 @@
     padding: 9px 14px;
 }
 
+<<<<<<< HEAD
 .conv-search img{
     width: 15px;
     height: 15px;
+=======
+.conv-search svg {
+    flex-shrink: 0;
+    opacity: 0.6;
+    color: var(--text-muted);
+>>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
 }
 
 .conv-search input {
