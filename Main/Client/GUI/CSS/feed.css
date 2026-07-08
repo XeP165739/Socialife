@@ -15,7 +15,11 @@
     box-shadow: 0 1px 3px rgba(20, 30, 50, 0.04);
     padding-top: 10px;
     width: 100%;
+<<<<<<< HEAD
     max-width: 700px;
+=======
+    max-width: 500px;
+>>>>>>> a9edf63 (Add new CSS files for feed and home layout, update global styles, and refactor saved posts structure)
     align-self: center;
 }
 
@@ -26,7 +30,11 @@
     gap: 16px;
 }
 
+<<<<<<< HEAD
 .post-header > img {
+=======
+.post-header img {
+>>>>>>> a9edf63 (Add new CSS files for feed and home layout, update global styles, and refactor saved posts structure)
     width: 46px;
     height: 46px;
     border-radius: 50%;
@@ -34,6 +42,7 @@
     overflow: hidden;
 }
 
+<<<<<<< HEAD
 .post-header > h2 {
     display: flex;
     flex-direction: column;
@@ -47,6 +56,11 @@
 
 .action-more > img:hover {
     cursor: pointer;
+=======
+.post-header h2 {
+    display: flex;
+    flex-direction: column;
+>>>>>>> a9edf63 (Add new CSS files for feed and home layout, update global styles, and refactor saved posts structure)
 }
 
 .post-author {
