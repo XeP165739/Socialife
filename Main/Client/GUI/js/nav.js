@@ -78,6 +78,7 @@ async function view_main(main_view, html, nav){
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 // async function navFactory(main_view, html, nav){
 //     switch(nav) {
@@ -91,6 +92,8 @@ async function view_main(main_view, html, nav){
 // }
 
 >>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
+=======
+>>>>>>> ace55b7 (Add saved posts page with responsive styles and navigation updates)
 async function fetchHtml() {
     const html = {}
 
@@ -247,7 +250,7 @@ window.addEventListener("DOMContentLoaded", async () => {
     //will add clean up later...
 =======
     // initialize mone when opening
-    view_main(main_view, html, 'saved');
+    view_main(main_view, html, 'home');
 
     // safe listener
     const navListener = (id, view_name) => {
@@ -259,6 +262,7 @@ window.addEventListener("DOMContentLoaded", async () => {
 
     // side-nav
     navListener(nav_id.home, 'home');
+    navListener(nav_id.saved, 'saved');
     navListener(nav_id.friends, 'friends');
 
 <<<<<<< HEAD
@@ -270,6 +274,7 @@ window.addEventListener("DOMContentLoaded", async () => {
 =======
     // mobile-nav
     navListener(mobile_nav_id.home, 'home');
+    navListener(mobile_nav_id.saved, 'saved');
     navListener(mobile_nav_id.friends, 'friends');
 >>>>>>> 554a3d5 (fix: correct friends navigation ID and update mobile navigation structure)
 });
