@@ -26,6 +26,7 @@
 /* Grid Layout Rows */
 .friends-grid {
 <<<<<<< HEAD
+<<<<<<< HEAD
   display: grid;
   justify-content: center;
   grid-template-columns: repeat(2, 1fr);
@@ -39,6 +40,15 @@
   gap: 12px;
   max-width: 600px;
 >>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
+=======
+  display: grid;
+  justify-content: center;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  min-width: 320px;
+  max-width: 1000px;
+  margin: 0 auto;
+>>>>>>> b287472 (Update friends grid layout: change display to grid, adjust column settings, and enhance responsiveness)
 }
 
 .friend-card {
