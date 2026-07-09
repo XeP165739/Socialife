@@ -15,12 +15,18 @@
     padding:0;
     box-sizing:border-box;
 <<<<<<< HEAD
+<<<<<<< HEAD
     font-family:
         -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
         sans-serif;
 =======
     font-family:Arial, Helvetica, sans-serif;
 >>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
+=======
+    font-family:
+        -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+        sans-serif;
+>>>>>>> 46b0000 (Update global CSS: modify font-family declaration for consistency and improved readability)
 }
 
 a {
@@ -39,6 +45,7 @@ body {
 <<<<<<< HEAD
     min-width: 320px;
     margin: 0;
+<<<<<<< HEAD
 =======
 =======
     min-width: 469px;
@@ -51,6 +58,8 @@ body {
         -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
         sans-serif;
 >>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
+=======
+>>>>>>> 46b0000 (Update global CSS: modify font-family declaration for consistency and improved readability)
     background: var(--bg-page);
     color: var(--text-dark);
     overflow: hidden;
