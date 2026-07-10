@@ -24,6 +24,7 @@
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <!-- search -->
     <link rel="stylesheet" href="./css/topbar-search.css">
 
@@ -41,8 +42,17 @@
     <link rel="stylesheet" href="./css/home-feed.css">
 >>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
 =======
+=======
+    <!-- search -->
+    <link rel="stylesheet" href="./css/topbar-search.css">
+
+>>>>>>> f7d70cd (feat: add settings page and update navigation structure)
     <!-- feed -->
+    <link rel="stylesheet" href="./css/onmind.css">
     <link rel="stylesheet" href="./css/feed.css">
+
+    <!-- profile -->
+    <link rel="stylesheet" href="./css/profile.css">
 
     <!-- home -->
     <link rel="stylesheet" href="./css/home-main.css">
@@ -63,6 +73,7 @@
     <!-- saved -->
     <link rel="stylesheet" href="./css/saved.css">
 
+<<<<<<< HEAD
     <!-- friends -->
     <link rel="stylesheet" href="./css/friends.css">
 
@@ -83,17 +94,27 @@
     <!-- saved -->
     <link rel="stylesheet" href="./css/saved.css">
 >>>>>>> ace55b7 (Add saved posts page with responsive styles and navigation updates)
+=======
+>>>>>>> f7d70cd (feat: add settings page and update navigation structure)
     <!-- friends -->
     <link rel="stylesheet" href="./css/friends.css">
 
+    <!-- settings -->
+    <link rel="stylesheet" href="./css/settings.css">
+
     <!-- media -->
     <link rel="stylesheet" href="./css/media/skeleton.css">
+    <link rel="stylesheet" href="./css/media/profile.css">
     <link rel="stylesheet" href="./css/media/home.css">
     <link rel="stylesheet" href="./css/media/message.css">
     <link rel="stylesheet" href="./css/media/timeline.css">
     <link rel="stylesheet" href="./css/media/saved.css">
     <link rel="stylesheet" href="./css/media/friends.css">
+<<<<<<< HEAD
 >>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
+=======
+    <link rel="stylesheet" href="./css/media/settings.css">
+>>>>>>> f7d70cd (feat: add settings page and update navigation structure)
 </head>
 
 <body>
@@ -141,34 +162,40 @@
         </div>
 >>>>>>> 10a7328 (Implement login and signup pages: add HTML structure, styles, and functionality for user authentication)
 
-        <div class="profile-block">
-            <div class="avatar-ring"><img src="./images/profile/James.jpg" alt="James Gabriel Santos"></div>
-            <div class="profile-name">James Gabriel Santos</div>
-        </div>
+        <a nav-action="profile" id="profile-nav" href="#">
+            <div class="profile-block">
+                <div class="avatar-ring"><img src="./images/profile/James.jpg" alt="James Gabriel Santos"></div>
+                <div class="profile-name">James Gabriel Santos</div>
+            </div>
+        </a>
 
         <nav class="nav">
-            <a id="home-nav" class="nav-item" href="#">
+            <a nav-action="home" class="nav-item" href="#">
                 <img class="simple-icon" src="./images/icon/home.png">
                 Home
             </a>
-            <a id="saved-nav" class="nav-item" href="#">
+            <a nav-action="saved" class="nav-item" href="#">
                 <img class="simple-icon" src="./images/icon/save.png">
                 Saved
             </a>
-            <a id="settings-nav" class="nav-item" href="#">
-                <img class="simple-icon" src="./images/icon/settings.png">
-                Settings
-            </a>
-            <a id="friends-nav" class="nav-item" href="#">
+            <a nav-action="friends" class="nav-item" href="#">
                 <img class="simple-icon" src="./images/icon/group.png">
                 Friends
             </a>
+<<<<<<< HEAD
 <<<<<<< HEAD
             <a id="logout-nav" class="nav-item" href="">
                 <img class="simple-icon" src="./png/logout.png">
 >>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
 =======
             <a id="logout-nav" class="nav-item" href="#">
+=======
+            <a nav-action="settings" class="nav-item" href="#">
+                <img class="simple-icon" src="./images/icon/settings.png">
+                Settings
+            </a>
+            <a nav-action="log-out" class="nav-item" href="#">
+>>>>>>> f7d70cd (feat: add settings page and update navigation structure)
                 <img class="simple-icon" src="./images/icon/logout.png">
 >>>>>>> 5e7a9d0 (Refactor file paths for images and styles, remove homepage, and add saved posts page)
                 Log Out
@@ -178,6 +205,7 @@
 
     <!-- MOBILE BOTTOM NAV -->
     <nav class="mobile-bottom-nav">
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
         <a nav-action="home" class="mobile-nav-item" href="#">
@@ -207,23 +235,26 @@
             <img class="simple-icon" src="./png/home.png">
 =======
         <a id="mobile-home-nav" class="nav-item" href="#">
+=======
+        <a nav-action="home" class="mobile-nav-item" href="#">
+>>>>>>> f7d70cd (feat: add settings page and update navigation structure)
             <img class="simple-icon" src="./images/icon/home.png">
 >>>>>>> 5e7a9d0 (Refactor file paths for images and styles, remove homepage, and add saved posts page)
             Home
         </a>
-        <a id="mobile-saved-nav" class="nav-item" href="#">
+        <a nav-action="saved" class="mobile-nav-item" href="#">
             <img class="simple-icon" src="./images/icon/save.png">
             Saved
         </a>
-        <a id="mobile-settings-nav" class="nav-item" href="#">
-            <img class="simple-icon" src="./images/icon/settings.png">
-            Settings
-        </a>
-        <a id="mobile-friends-nav" class="nav-item" href="#">
+        <a nav-action="friends"  class="mobile-nav-item" href="#">
             <img class="simple-icon" src="./images/icon/group.png">
             Friends
         </a>
-        <a id="mobile-logout-nav" class="nav-item" href="#">
+        <a nav-action="settings" class="mobile-nav-item" href="#">
+            <img class="simple-icon" src="./images/icon/settings.png">
+            Settings
+        </a>
+        <a nav-action="log-out"  class="mobile-nav-item" href="#">
             <img class="simple-icon" src="./images/icon/logout.png">
             Log Out
         </a>

@@ -119,10 +119,14 @@
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 .nav-item, .mobile-bottom-nav{
 =======
 .nav-item {
 >>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
+=======
+.nav-item, .mobile-bottom-nav{
+>>>>>>> f7d70cd (feat: add settings page and update navigation structure)
     display: flex;
     align-items: center;
     gap: 14px;
@@ -140,10 +144,14 @@
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 .nav-item img, .mobile-bottom-nav img{
 =======
 .nav-item img{
 >>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
+=======
+.nav-item img, .mobile-bottom-nav img{
+>>>>>>> f7d70cd (feat: add settings page and update navigation structure)
     max-width: 24px;
     aspect-ratio: 1 / 1;
     overflow: hidden;
@@ -209,10 +217,14 @@
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 .mobile-nav-item {
 =======
 .mnav-item {
 >>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
+=======
+.mobile-nav-item {
+>>>>>>> f7d70cd (feat: add settings page and update navigation structure)
     position: relative;
     flex: 1;
     display: flex;
@@ -226,14 +238,19 @@
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 .mobile-nav-item.active {
 =======
 .mnav-item.active {
 >>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
+=======
+.mobile-nav-item.active {
+>>>>>>> f7d70cd (feat: add settings page and update navigation structure)
     color: #ffffff;
     background: rgba(255, 255, 255, 0.12);
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 .mobile-nav-badge {
 =======
@@ -244,6 +261,9 @@
 
 .mnav-badge {
 >>>>>>> c3b8391 (Add skeleton HTML structure for the Socialife messages page)
+=======
+.mobile-nav-badge {
+>>>>>>> f7d70cd (feat: add settings page and update navigation structure)
     position: absolute;
     top: 2px;
     right: 20%;

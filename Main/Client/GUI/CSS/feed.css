@@ -16,10 +16,14 @@
     padding-top: 10px;
     width: 100%;
 <<<<<<< HEAD
+<<<<<<< HEAD
     max-width: 700px;
 =======
     max-width: 500px;
 >>>>>>> a9edf63 (Add new CSS files for feed and home layout, update global styles, and refactor saved posts structure)
+=======
+    max-width: 700px;
+>>>>>>> f7d70cd (feat: add settings page and update navigation structure)
     align-self: center;
 }
 

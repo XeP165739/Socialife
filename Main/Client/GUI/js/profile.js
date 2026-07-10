@@ -12,9 +12,13 @@ export async function initProfile({ signal }) {
     let triggers = null;
     let seeAllLink = null;
 <<<<<<< HEAD
+<<<<<<< HEAD
     
 =======
 >>>>>>> e370e30 (Add profile and messages JavaScript modules, along with CSS for responsive design)
+=======
+    
+>>>>>>> f7d70cd (feat: add settings page and update navigation structure)
     try {
         abortCheck();
         console.log("profile init");

@@ -9,6 +9,7 @@
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 .topbar {
     position: sticky;
@@ -56,6 +57,8 @@
 }
 
 >>>>>>> a9edf63 (Add new CSS files for feed and home layout, update global styles, and refactor saved posts structure)
+=======
+>>>>>>> f7d70cd (feat: add settings page and update navigation structure)
 .icon-btn {
     position: relative;
     width: 30px;
