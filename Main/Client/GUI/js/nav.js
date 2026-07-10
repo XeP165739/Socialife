@@ -266,10 +266,14 @@ window.addEventListener("DOMContentLoaded", async () => {
 <<<<<<< HEAD
     currentNavAbortController = new AbortController();
 <<<<<<< HEAD
+<<<<<<< HEAD
     nav_factory(main_view, html, 'home', currentNavAbortController.signal);
 =======
     nav_factory(main_view, html, 'settings', currentNavAbortController.signal);
 >>>>>>> 686b76f (feat: implement settings module and enhance navigation with refresh functionality)
+=======
+    nav_factory(main_view, html, 'home', currentNavAbortController.signal);
+>>>>>>> 2c5405a (fix: change initial navigation from settings to home)
 
     const triggers = document.querySelectorAll('#profile-nav, .nav-item , .mobile-nav-item');
 
@@ -307,6 +311,7 @@ window.addEventListener("DOMContentLoaded", async () => {
     });
 
     //will add clean up later...
+<<<<<<< HEAD
 =======
     // initialize mone when opening
     view_main(main_view, html, 'home');
@@ -371,4 +376,6 @@ window.addEventListener("DOMContentLoaded", async () => {
 =======
     });
 >>>>>>> f7d70cd (feat: add settings page and update navigation structure)
+=======
+>>>>>>> 2c5405a (fix: change initial navigation from settings to home)
 });
