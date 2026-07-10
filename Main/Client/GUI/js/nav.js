@@ -102,6 +102,13 @@ async function view_main(main_view, html, nav){
         case "settings": {
             main_view.innerHTML = html.settings;
 
+            if (signal.aborted) return;
+
+            const settings_module = await import(`./settings.js`);
+            if (signal.aborted) return;
+
+            settings_module.initSettings({signal});
+
             break;
         }
         default: {
@@ -258,7 +265,11 @@ window.addEventListener("DOMContentLoaded", async () => {
 <<<<<<< HEAD
 <<<<<<< HEAD
     currentNavAbortController = new AbortController();
+<<<<<<< HEAD
     nav_factory(main_view, html, 'home', currentNavAbortController.signal);
+=======
+    nav_factory(main_view, html, 'settings', currentNavAbortController.signal);
+>>>>>>> 686b76f (feat: implement settings module and enhance navigation with refresh functionality)
 
     const triggers = document.querySelectorAll('#profile-nav, .nav-item , .mobile-nav-item');
 

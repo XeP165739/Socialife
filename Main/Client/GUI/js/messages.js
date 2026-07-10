@@ -15,10 +15,15 @@ export async function init({ signal }) {
     try {
         const mainView = getId('main-content');
 <<<<<<< HEAD
+<<<<<<< HEAD
         const logo = getId('main-logo');
         const refresh = getId('refresh');
 =======
 >>>>>>> e370e30 (Add profile and messages JavaScript modules, along with CSS for responsive design)
+=======
+        const logo = getId('main-logo');
+        const refresh = getId('refresh');
+>>>>>>> 686b76f (feat: implement settings module and enhance navigation with refresh functionality)
         const html = {};
 
         try {
@@ -49,6 +54,9 @@ export async function init({ signal }) {
         abortCheck();
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 686b76f (feat: implement settings module and enhance navigation with refresh functionality)
         // helpers
         const back = (e) => {
             e.preventDefault();
@@ -58,8 +66,11 @@ export async function init({ signal }) {
             logo.src = "./images/Socialife-stamp.png";
         };
 
+<<<<<<< HEAD
 =======
 >>>>>>> e370e30 (Add profile and messages JavaScript modules, along with CSS for responsive design)
+=======
+>>>>>>> 686b76f (feat: implement settings module and enhance navigation with refresh functionality)
         mediaQuery = window.matchMedia('(max-width: 768px)');
 
         resizeHandler = (e) => {
@@ -69,6 +80,7 @@ export async function init({ signal }) {
             }
 
             if (e.matches) {
+<<<<<<< HEAD
 <<<<<<< HEAD
                 mainView.innerHTML = html.conv;
 
@@ -92,20 +104,33 @@ export async function init({ signal }) {
                 logo.removeEventListener('click', back);
 =======
                 mainView.innerHTML = html.conv; 
+=======
+                mainView.innerHTML = html.conv;
+>>>>>>> 686b76f (feat: implement settings module and enhance navigation with refresh functionality)
 
-                const view = (e) => {
-                    e.preventDefault(); 
-                    console.log("View messages");
-                    mainView.innerHTML = html.msg;
-                };
+                mainView.addEventListener('click', (e) => {
+                    const andreiBtn = e.target.closest('#andrei');
 
-                const andreiBtn = document.getElementById("andrei");
-                if (andreiBtn) {
-                    andreiBtn.addEventListener('click', view);
-                }
+                    if (andreiBtn) {
+                        e.preventDefault();
+                        console.log("View messages");
+                        mainView.innerHTML = html.msg;
+                        refresh.href = "#";
+                        logo.src = "./images/icon/back.png";
+                    }
+                });
+
+                logo.addEventListener('click', back);
             } else {
+<<<<<<< HEAD
                 mainView.innerHTML = html.conv + html.msg; 
 >>>>>>> e370e30 (Add profile and messages JavaScript modules, along with CSS for responsive design)
+=======
+                refresh.href = "./skeleton.html";
+                logo.src = "./images/Socialife-stamp.png";
+                mainView.innerHTML = html.conv + html.msg;
+                logo.removeEventListener('click', back);
+>>>>>>> 686b76f (feat: implement settings module and enhance navigation with refresh functionality)
             }
         };
 
