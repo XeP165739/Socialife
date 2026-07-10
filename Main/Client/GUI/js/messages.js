@@ -14,8 +14,11 @@ export async function init({ signal }) {
 
     try {
         const mainView = getId('main-content');
+<<<<<<< HEAD
         const logo = getId('main-logo');
         const refresh = getId('refresh');
+=======
+>>>>>>> e370e30 (Add profile and messages JavaScript modules, along with CSS for responsive design)
         const html = {};
 
         try {
@@ -45,6 +48,7 @@ export async function init({ signal }) {
 
         abortCheck();
 
+<<<<<<< HEAD
         // helpers
         const back = (e) => {
             e.preventDefault();
@@ -54,6 +58,8 @@ export async function init({ signal }) {
             logo.src = "./images/Socialife-stamp.png";
         };
 
+=======
+>>>>>>> e370e30 (Add profile and messages JavaScript modules, along with CSS for responsive design)
         mediaQuery = window.matchMedia('(max-width: 768px)');
 
         resizeHandler = (e) => {
@@ -63,6 +69,7 @@ export async function init({ signal }) {
             }
 
             if (e.matches) {
+<<<<<<< HEAD
                 mainView.innerHTML = html.conv;
 
                 mainView.addEventListener('click', (e) => {
@@ -83,6 +90,22 @@ export async function init({ signal }) {
                 logo.src = "./images/Socialife-stamp.png";
                 mainView.innerHTML = html.conv + html.msg;
                 logo.removeEventListener('click', back);
+=======
+                mainView.innerHTML = html.conv; 
+
+                const view = (e) => {
+                    e.preventDefault(); 
+                    console.log("View messages");
+                    mainView.innerHTML = html.msg;
+                };
+
+                const andreiBtn = document.getElementById("andrei");
+                if (andreiBtn) {
+                    andreiBtn.addEventListener('click', view);
+                }
+            } else {
+                mainView.innerHTML = html.conv + html.msg; 
+>>>>>>> e370e30 (Add profile and messages JavaScript modules, along with CSS for responsive design)
             }
         };
 

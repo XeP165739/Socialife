@@ -11,7 +11,10 @@ export async function initProfile({ signal }) {
 
     let triggers = null;
     let seeAllLink = null;
+<<<<<<< HEAD
     
+=======
+>>>>>>> e370e30 (Add profile and messages JavaScript modules, along with CSS for responsive design)
     try {
         abortCheck();
         console.log("profile init");
