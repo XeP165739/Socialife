@@ -94,6 +94,10 @@
                 <div class="active-count">Active now (5)</div>
             </div>
 
+            <div class="friends-search" style="margin: 0 0 16px 0;">
+                <input id="friendSearch" type="text" placeholder="Search friends" style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 999px; font-size: 14px;" />
+            </div>
+
             <div class="friends-grid">
                 <div class="friend-card" onclick="window.location.href='../messages.html'">
                     <div class="avatar-container">
@@ -133,6 +137,35 @@
             </div>
         </div>
     </main>
+
+    <script>
+        const searchInput = document.getElementById('friendSearch');
+        const friendCards = Array.from(document.querySelectorAll('.friend-card'));
+        const countLabel = document.querySelector('.active-count');
+
+        const updateFriendFilter = () => {
+            const query = searchInput?.value.trim().toLowerCase() || '';
+            let visibleCount = 0;
+
+            friendCards.forEach((card) => {
+                const name = card.querySelector('.friend-name')?.textContent?.toLowerCase() || '';
+                const status = card.querySelector('.friend-status')?.textContent?.toLowerCase() || '';
+                const matches = name.includes(query) || status.includes(query);
+
+                card.style.display = matches ? '' : 'none';
+                if (matches) visibleCount += 1;
+            });
+
+            if (countLabel) {
+                countLabel.textContent = query
+                    ? `Showing ${visibleCount} result${visibleCount === 1 ? '' : 's'}`
+                    : `Active now (${visibleCount})`;
+            }
+        };
+
+        searchInput?.addEventListener('input', updateFriendFilter);
+        updateFriendFilter();
+    </script>
 </body>
 
 </html>
