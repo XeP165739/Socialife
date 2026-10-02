@@ -1,0 +1,66 @@
+/* ── full-page overlay (Loading().show() / .hide()) ── */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.overlay.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.spinner {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    border: 3px solid rgba(47, 94, 255, 0.15);
+    border-top-color: var(--royal-500, #2f5eff);
+    animation: loading-spin 0.7s linear infinite;
+}
+
+.message {
+    font-size: var(--fs-sm, 0.875rem);
+    color: var(--ink-700, #374151);
+    font-weight: 600;
+    margin: 0;
+}
+
+/* ── inline button spinner (Loading().set_button(btn, bool, text)) ── */
+.btn-spinner {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    vertical-align: -2px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #fff;
+    animation: loading-spin 0.6s linear infinite;
+}
+
+.btn-is-loading {
+    cursor: default;
+    opacity: 0.85;
+}
+
+@keyframes loading-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
