@@ -1,6 +1,9 @@
 import { login$ } from '../../validators/user.validators';
 import { login } from '/helpers/auth/users.request';
 import { setEmail } from '/core/email.state'; // Imported state setter
+import Loading from '../../components/loading/loading';
+
+const loading = Loading();
 
 const getErrorMessage = (error) => {
     if (!navigator.onLine || error?.code === "ERR_NETWORK" || error?.message?.includes("Network Error")) {
@@ -92,8 +95,9 @@ const setup_form = (style = {}, redirect ) => {
 
         if (has_submit) return;
         has_submit = true;
-
+    
         clearErrors();
+        loading.show("Please wait a moment...");
 
         try {
             const rawData = Object.fromEntries(new FormData(e.target));
@@ -144,6 +148,7 @@ const setup_form = (style = {}, redirect ) => {
 
         } finally {
             has_submit = false;
+            loading.hide();
         }
     });
 }
