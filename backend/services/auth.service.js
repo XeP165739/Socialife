@@ -107,7 +107,7 @@ const resend_OTP = async ({ email }) => {
 
     const otp = generate_OTP(existingEmail.user_id, email, existingEmail.created_at);
     // console.log("debug.resendotp [for testing purposes]", otp)
-    await sendVerificationEmail(targetUser.email, otp);
+    await sendVerificationEmail(email, otp);
 
 
     return {
