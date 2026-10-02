@@ -1,8 +1,10 @@
 import { register$ } from "/validators/user.validators";
 import { register } from "/helpers/auth/users.request";
 import { getEmail } from "/core/email.state";
+import Loading from "../../loading/loading";
 
 let gmail;
+const loading = Loading();
 
 const getErrorMessage = (error) => {
     if (!navigator.onLine || error?.code === "ERR_NETWORK" || error?.message?.includes("Network Error")) {
@@ -87,6 +89,9 @@ export const setup_form = (style = {}, router) => {
         if (isSubmitting) return;
         isSubmitting = true;
 
+        const submitBtn = document.querySelector('button[type="submit"]');
+        loading.set_button(submitBtn, true, "Finishing...");
+
         clearErrors();
 
         try {
@@ -132,6 +137,7 @@ export const setup_form = (style = {}, router) => {
 
         } finally {
             isSubmitting = false;
+            loading.set_button(submitBtn, false);
         }
     });
 };
