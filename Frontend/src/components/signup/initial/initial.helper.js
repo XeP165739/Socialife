@@ -1,6 +1,9 @@
 import { signup$ } from "../../../validators/user.validators";
 import { signup } from "../../../helpers/auth/users.request";
 import { setEmail } from "/core/email.state"; // Imported state setter
+import Loading from "../../loading/loading";
+
+const loading = Loading();
 
 const on_success = (gmail) => {
     setEmail(gmail);
@@ -133,6 +136,8 @@ const setup_form = (style = {}, redirect ) => {
         isSubmitting = true;
 
         clearErrors();
+        const submitBtn = document.querySelector('button[type="submit"]');
+        loading.set_button(submitBtn, true, 'Submmitting... ')
 
         try {
             const rawData = Object.fromEntries(new FormData(e.target));
@@ -171,6 +176,7 @@ const setup_form = (style = {}, redirect ) => {
 
         } finally {
             isSubmitting = false;
+            loading.set_button(submitBtn, false);
         }
     });
 };
