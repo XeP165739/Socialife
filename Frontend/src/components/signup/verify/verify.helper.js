@@ -2,6 +2,7 @@ import { otp$ } from "/validators/user.validators";
 import { verify_otp, request_otp } from "/helpers/auth/users.request";
 import { getEmail } from "/core/email.state"; // Imported state setter
 import style from "./verify.module.css";
+import Loading from "../../loading/loading";
 
 const getClass = (key) => style[key] || key;
 
@@ -9,12 +10,14 @@ const hasMessageClass = getClass("has-message");
 const successClass = getClass("has-success");
 const errorClass = getClass("has-error");
 
+const loading = Loading();
+
 let gmail = "";
 
 const getOtpForm = () => document.getElementById("otpForm");
 const getDigits = () => Array.from(document.querySelectorAll(`.${getClass("otp-digit")}`));
 
-const init_variables = ( ) => {
+const init_variables = () => {
     gmail = getEmail();
 
     if (gmail === "") {
@@ -24,7 +27,7 @@ const init_variables = ( ) => {
 
     const otpEmail = document.getElementById("otpEmail");
 
-    if( otpEmail ){
+    if (otpEmail) {
         otpEmail.innerHTML = `${gmail.slice(0, 3)}***@gmail.com`;
     }
 };
@@ -120,7 +123,7 @@ const handle_digits = () => {
     });
 };
 
-const setup_form = ( redirect ) => {
+const setup_form = (redirect) => {
     const otpForm = getOtpForm();
     if (!otpForm) return;
 
@@ -133,6 +136,9 @@ const setup_form = ( redirect ) => {
         isSubmitting = true;
 
         clearErrors();
+
+        const submitBtn = otpForm.querySelector('button[type="submit"]');
+        loading.set_button(submitBtn, true, "Verifying...");
 
         try {
             const digits = getDigits();
@@ -156,6 +162,7 @@ const setup_form = ( redirect ) => {
             showFieldError();
         } finally {
             isSubmitting = false;
+            loading.set_button(submitBtn, false);
         }
     });
 };
@@ -173,6 +180,7 @@ const setup_resend = () => {
         isRequesting = true;
 
         clearErrors();
+        loading.set_button(resendBtn, true, "Resending...");
 
         try {
             const response = await request_otp({ email: gmail });
@@ -185,6 +193,7 @@ const setup_resend = () => {
             showFieldError();
         } finally {
             isRequesting = false;
+            loading.set_button(resendBtn, false);
         }
     });
 };
