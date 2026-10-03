@@ -18,14 +18,14 @@ const formatPostTime = (timestamp) => {
     try {
         const date = new Date(timestamp);
         if (isNaN(date.getTime())) return String(timestamp);
-        
+
         const now = new Date();
         const diffSeconds = Math.floor((now - date) / 1000);
-        
+
         if (diffSeconds < 60) return "Just now";
         if (diffSeconds < 3600) return `${Math.floor(diffSeconds / 60)}m ago`;
         if (diffSeconds < 86400) return `${Math.floor(diffSeconds / 3600)}h ago`;
-        
+
         return date.toLocaleDateString(undefined, {
             month: "short",
             day: "numeric",
@@ -54,10 +54,10 @@ export default function Post(data, { showSave = false } = {}) {
     const avatarUrl = data.avatar_url || data.author?.profile_url || "/icon/user-avatar.svg";
     const authorId = data.author?.user_id || data.user_id || "";
     const postTime = formatPostTime(data.shared_at || data.post_time || data.created_at);
-    
-      const textContent = linkifyMentions(data.caption || (typeof data.content === "string" ? data.content : ""));
 
-       let photoHtml = "";
+    const textContent = linkifyMentions(data.caption || (typeof data.content === "string" ? data.content : ""));
+
+    let photoHtml = "";
     if (data.photo && data.photo.href) {
         photoHtml = `<img src="${data.photo.href}" alt="post photo" data-action="zoom-photo" data-post-id="${postId}" style="cursor: pointer;">`;
     } else if (data.photo_url) {
@@ -87,7 +87,7 @@ export default function Post(data, { showSave = false } = {}) {
                   <a href="${authorId ? `/app/profile/${authorId}` : '#'}" class="${style["post-author"]}">${authorName}</a>
                     <span class="${style["post-time"]}">${postTime}</span>
                 </h2>
-                                           <div class="${style["post-menu"]}">
+                <div class="${style["post-menu"]}">
                     <button type="button" class="${style["action-more"]}" data-action="toggle-post-menu" aria-label="Post options" aria-expanded="false">
                         <img src="/icon/more.svg" alt="">
                     </button>
@@ -100,7 +100,7 @@ export default function Post(data, { showSave = false } = {}) {
     ` : ""}
     ${!data.is_own_post ? `
         <button type="button" data-action="open-report" data-author-id="${authorId}" data-author-name="${authorName}">
-            <img src="/icon/flag.svg" alt="">
+            <img src="/icon/report.svg" alt="">
             <span>Report</span>
         </button>
     ` : ""}
