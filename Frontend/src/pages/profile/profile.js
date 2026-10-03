@@ -73,7 +73,7 @@ function bumpFriendCount(delta) {
     const next = Math.max(0, current + delta);
     friendsEl.textContent = `${next} friend${next === 1 ? '' : 's'}`;
 }
-export default async function Profile(params){
+export default async function Profile(params) {
     const { navigation, main } = Layout(this.root);
     const routeUserId = params?.userId;
 
@@ -119,7 +119,7 @@ export default async function Profile(params){
             <div class="${style["tab-content"]} ${style["active"]}" id="tab-all">
                 <div class="${style["all-tab-grid"]}">
 
-                                                           <div class="${style["photos-section"]}">
+                    <div class="${style["photos-section"]}">
                         <div class="${style["photos-header"]}">
                             <h3>Photos</h3>
                             <button type="button" id="see-all-photos-lnk">See all photos ></button>
@@ -129,11 +129,11 @@ export default async function Profile(params){
                         <div class="${style["about-section"]}" id="about-section">
                             <h3>About</h3>
                             <div class="${style["about-row"]}">
-                                <img src="../../icons/cake.svg" alt="">
+                                <img src="/icon/cake.svg" alt="">
                                 <span id="about-birthdate"></span>
                             </div>
                             <div class="${style["about-row"]}">
-                                <img src="../../icons/calendar.svg" alt="">
+                                <img src="/icon/calendar.svg" alt="">
                                 <span id="about-joined"></span>
                             </div>
                         </div>
@@ -193,7 +193,7 @@ export default async function Profile(params){
             </form>
         </dialog>
     `;
-   
+
     initReportDialog();
     // --- Tab switching (All / Photos) ---
     const tabButtons = main.querySelectorAll(`.${style["tab"]}`);
@@ -246,7 +246,7 @@ export default async function Profile(params){
         const friendsEl = document.getElementById('profile-friends-count');
         if (friendsEl) friendsEl.textContent = `${profile.friend_count ?? 0} friends`;
 
-                const birthdateEl = document.getElementById('about-birthdate');
+        const birthdateEl = document.getElementById('about-birthdate');
         if (birthdateEl) {
             if (profile.birth_date) {
                 const date = new Date(profile.birth_date);
@@ -272,33 +272,33 @@ export default async function Profile(params){
             bannerEl.style.backgroundPosition = "center";
         }
         // Clicking the avatar photo (not the edit pencil) opens the post it came from
-if (avatarEl && profile.profile_picture_post_id) {
-    avatarEl.style.cursor = "pointer";
-    avatarEl.addEventListener('click', async () => {
-        try {
-            const { data: post } = await get_post_by_id(profile.profile_picture_post_id);
-            if (post) openPostViewer(post);
-        } catch (error) {
-            console.error("Failed to open profile picture post:", error);
+        if (avatarEl && profile.profile_picture_post_id) {
+            avatarEl.style.cursor = "pointer";
+            avatarEl.addEventListener('click', async () => {
+                try {
+                    const { data: post } = await get_post_by_id(profile.profile_picture_post_id);
+                    if (post) openPostViewer(post);
+                } catch (error) {
+                    console.error("Failed to open profile picture post:", error);
+                }
+            });
         }
-    });
-}
 
-// Clicking the cover banner (not the edit button) opens the post it came from
-if (bannerEl && profile.cover_photo_post_id) {
-    bannerEl.style.cursor = "pointer";
-    bannerEl.addEventListener('click', (e) => {
-        if (e.target.closest('#cover-edit-btn') || e.target.closest('#cover-menu')) return;
-        (async () => {
-            try {
-                const { data: post } = await get_post_by_id(profile.cover_photo_post_id);
-                if (post) openPostViewer(post);
-            } catch (error) {
-                console.error("Failed to open cover photo post:", error);
-            }
-        })();
-    });
-}
+        // Clicking the cover banner (not the edit button) opens the post it came from
+        if (bannerEl && profile.cover_photo_post_id) {
+            bannerEl.style.cursor = "pointer";
+            bannerEl.addEventListener('click', (e) => {
+                if (e.target.closest('#cover-edit-btn') || e.target.closest('#cover-menu')) return;
+                (async () => {
+                    try {
+                        const { data: post } = await get_post_by_id(profile.cover_photo_post_id);
+                        if (post) openPostViewer(post);
+                    } catch (error) {
+                        console.error("Failed to open cover photo post:", error);
+                    }
+                })();
+            });
+        }
 
         // --- Avatar / cover editing only shown on your own profile ---
         const avatarEditBtn = document.getElementById('avatar-edit-btn');
@@ -327,37 +327,37 @@ if (bannerEl && profile.cover_photo_post_id) {
                 });
             }
 
-          if (avatarInput) {
-    avatarInput.addEventListener('change', async () => {
-        const file = avatarInput.files[0];
-        if (!file) return;
+            if (avatarInput) {
+                avatarInput.addEventListener('change', async () => {
+                    const file = avatarInput.files[0];
+                    if (!file) return;
 
-        const result = await openPhotoCaptionDialog(file, 'Update profile picture');
-        if (!result) {
-            avatarInput.value = '';
-            return;
-        }
+                    const result = await openPhotoCaptionDialog(file, 'Update profile picture');
+                    if (!result) {
+                        avatarInput.value = '';
+                        return;
+                    }
 
-        const { caption, close, setLoading, setError } = result;
-        const formData = new FormData();
-        formData.append('image', file);
-        formData.append('caption', caption);
+                    const { caption, close, setLoading, setError } = result;
+                    const formData = new FormData();
+                    formData.append('image', file);
+                    formData.append('caption', caption);
 
-        setLoading(true);
-        try {
-            const { data } = await update_profile_picture(formData);
-            if (data?.profile_url) avatarEl.src = data.profile_url;
-            close();
-        } catch (error) {
-            console.error("Failed to update profile picture:", error);
-            setLoading(false);
-            setError('Unable to upload. Please try again.');
-        } finally {
-            avatarInput.value = '';
-        }
-    });
-}
-                       if (removeOption) {
+                    setLoading(true);
+                    try {
+                        const { data } = await update_profile_picture(formData);
+                        if (data?.profile_url) avatarEl.src = data.profile_url;
+                        close();
+                    } catch (error) {
+                        console.error("Failed to update profile picture:", error);
+                        setLoading(false);
+                        setError('Unable to upload. Please try again.');
+                    } finally {
+                        avatarInput.value = '';
+                    }
+                });
+            }
+            if (removeOption) {
                 removeOption.addEventListener('click', async () => {
                     avatarMenu.hidden = true;
                     const ok = await confirmDialog({
@@ -393,40 +393,40 @@ if (bannerEl && profile.cover_photo_post_id) {
                     coverInput.click();
                 });
             }
-if (coverInput) {
-    coverInput.addEventListener('change', async () => {
-        const file = coverInput.files[0];
-        if (!file) return;
+            if (coverInput) {
+                coverInput.addEventListener('change', async () => {
+                    const file = coverInput.files[0];
+                    if (!file) return;
 
-        const result = await openPhotoCaptionDialog(file, 'Update cover photo');
-        if (!result) {
-            coverInput.value = '';
-            return;
-        }
+                    const result = await openPhotoCaptionDialog(file, 'Update cover photo');
+                    if (!result) {
+                        coverInput.value = '';
+                        return;
+                    }
 
-        const { caption, close, setLoading, setError } = result;
-        const formData = new FormData();
-        formData.append('image', file);
-        formData.append('caption', caption);
+                    const { caption, close, setLoading, setError } = result;
+                    const formData = new FormData();
+                    formData.append('image', file);
+                    formData.append('caption', caption);
 
-        setLoading(true);
-        try {
-            const { data } = await update_cover_photo(formData);
-            if (data?.cover_url && bannerEl) {
-                bannerEl.style.backgroundImage = `url("${data.cover_url}")`;
-                bannerEl.style.backgroundSize = "cover";
-                bannerEl.style.backgroundPosition = "center";
+                    setLoading(true);
+                    try {
+                        const { data } = await update_cover_photo(formData);
+                        if (data?.cover_url && bannerEl) {
+                            bannerEl.style.backgroundImage = `url("${data.cover_url}")`;
+                            bannerEl.style.backgroundSize = "cover";
+                            bannerEl.style.backgroundPosition = "center";
+                        }
+                        close();
+                    } catch (error) {
+                        console.error("Failed to update cover photo:", error);
+                        setLoading(false);
+                        setError('Unable to upload. Please try again.');
+                    } finally {
+                        coverInput.value = '';
+                    }
+                });
             }
-            close();
-        } catch (error) {
-            console.error("Failed to update cover photo:", error);
-            setLoading(false);
-            setError('Unable to upload. Please try again.');
-        } finally {
-            coverInput.value = '';
-        }
-    });
-}
             if (coverRemoveOption) {
                 coverRemoveOption.addEventListener('click', async () => {
                     coverMenu.hidden = true;
