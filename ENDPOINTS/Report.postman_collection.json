@@ -1,0 +1,86 @@
+{
+  "info": {
+    "_postman_id": "79eaff04-9f65-45ea-8983-c3f87a68a3a4",
+    "name": "Report",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57967168",
+    "_collection_link": "https://go.postman.co/collection/57967168-79eaff04-9f65-45ea-8983-c3f87a68a3a4?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get Reports",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"page\": 1,\r\n    \"limit\": 10,\r\n}",
+          "options": {
+            "raw": {
+              "language": "javascript"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/report/",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "report",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Post Report",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "{}"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"message\": \"Hello World\",\r\n    \"user_id\": \"UUID\",\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/report/",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "report",
+            ""
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

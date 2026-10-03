@@ -1,0 +1,118 @@
+{
+  "info": {
+    "_postman_id": "a0783fb4-8695-4e7d-a123-21a749c8eb8e",
+    "name": "add friends",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57967168",
+    "_collection_link": "https://go.postman.co/collection/57967168-a0783fb4-8695-4e7d-a123-21a749c8eb8e?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "request",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:/api/friends/request/userb_id",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "",
+          "path": [
+            "api",
+            "friends",
+            "request",
+            "userb_id"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get the pending request",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/friends/requests/pending",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "friends",
+            "requests",
+            "pending"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "accept",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/friends/accept/usera_id",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "friends",
+            "accept",
+            "usera_id"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get friends",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/friends",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "friends"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "remove friend",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/friends/friend_user_id",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "friends",
+            "friend_user_id"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

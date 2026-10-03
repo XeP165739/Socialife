@@ -1,0 +1,41 @@
+{
+  "info": {
+    "_postman_id": "f30282c4-868f-42a7-9ae0-2a82b898039c",
+    "name": "Mention",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57967168",
+    "_collection_link": "https://go.postman.co/collection/57967168-f30282c4-868f-42a7-9ae0-2a82b898039c?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "mention",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"mentions\": [\"2b8866c7-e476-451f-b79c-7f73a4daf568\"],\r\n    \"entityId\": \"81cb6d1a-6607-4b68-9a13-ceb7f70ef9dd\",\r\n    \"type\": \"comment\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/mention/",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "mention",
+            ""
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

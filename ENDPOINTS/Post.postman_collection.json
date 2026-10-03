@@ -1,0 +1,310 @@
+{
+  "info": {
+    "_postman_id": "e85feb26-947f-4e4e-a439-1703a8f2f549",
+    "name": "Post",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57967168",
+    "_collection_link": "https://go.postman.co/collection/57967168-e85feb26-947f-4e4e-a439-1703a8f2f549?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "posts",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "caption",
+              "value": "helloworld",
+              "type": "text",
+              "id": 0
+            },
+            {
+              "key": "content",
+              "value": "hahahaah",
+              "type": "text",
+              "id": 1
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "id": 2,
+              "fileUploadError": "",
+              "src": [
+                "c:\\Users\\XeP\\Pictures\\788926790_18063966584781601_4057607279429880051_n.jpg"
+              ]
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/posts",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "posts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "home",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/posts/067af228-4f3f-414e-8b1d-16ce1a1fdb81",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "posts",
+            "067af228-4f3f-414e-8b1d-16ce1a1fdb81"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Profile feed",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/posts/user/2b8866c7-e476-451f-b79c-7f73a4daf568",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "posts",
+            "user",
+            "2b8866c7-e476-451f-b79c-7f73a4daf568"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "deactivate",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/posts/9ddfd39f-97dd-463d-8528-5deb92e7971b/deactivate",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "posts",
+            "9ddfd39f-97dd-463d-8528-5deb92e7971b",
+            "deactivate"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "share",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"caption\": \"Hello World\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/posts/067af228-4f3f-414e-8b1d-16ce1a1fdb81/share",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "posts",
+            "067af228-4f3f-414e-8b1d-16ce1a1fdb81",
+            "share"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "comment",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/posts/:postId/comments",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "posts",
+            ":postId",
+            "comments"
+          ],
+          "variable": [
+            {
+              "key": "postId",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "like",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/posts/:postId/like",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "posts",
+            ":postId",
+            "like"
+          ],
+          "variable": [
+            {
+              "key": "postId",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get comments",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "replies",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"comment\": \"helloworld\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/posts/:postId/:parentid/replies",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "posts",
+            ":postId",
+            ":parentid",
+            "replies"
+          ],
+          "variable": [
+            {
+              "key": "postId",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "key": "parentid",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get replies",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/posts/:postId/:parentid/replies",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "posts",
+            ":postId",
+            ":parentid",
+            "replies"
+          ],
+          "variable": [
+            {
+              "key": "postId",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "key": "parentid",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
