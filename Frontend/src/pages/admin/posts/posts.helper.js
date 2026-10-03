@@ -43,11 +43,10 @@ function render_rows(styles) {
           <td>
             <div class="${style["author-cell"]}">
               <div class="${style["avatar"]}">
-                ${
-                  p.avatar
-                    ? `<img src="${p.avatar}" alt="${p.author}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
-                    : `<span>${p.author.charAt(0).toUpperCase()}</span>`
-                }
+                ${p.avatar
+            ? `<img src="${p.avatar}" alt="${p.author}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
+            : `<span>${p.author.charAt(0).toUpperCase()}</span>`
+          }
               </div>
               <div>
                 <p class="${style["name"]}">${p.author}</p>
@@ -55,22 +54,29 @@ function render_rows(styles) {
               </div>
             </div>
           </td>
-          <td class="${style["content-cell"]}" title="${p.content}">${p.content}</td>
+          <td class="${style["content-cell"]}"></td>
           <td>${p.created}</td>
           <td>${status_badge(style_badge, p.status)}</td>
           <td>
             <div class="${style["actions"]}">
               <button class="${style_btn["btn"]} ${style_btn["btn-outline"]}" data-action="view" data-id="${p.id}">View</button>
-              ${
-                p.status === "removed"
-                  ? `<button class="${style_btn["btn"]} ${style_btn["btn-success"]}" data-action="restore" data-id="${p.id}">Restore</button>`
-                  : `<button class="${style_btn["btn"]} ${style_btn["btn-danger"]}" data-action="remove" data-id="${p.id}">Remove</button>`
-              }
+              ${p.status === "removed"
+            ? `<button class="${style_btn["btn"]} ${style_btn["btn-success"]}" data-action="restore" data-id="${p.id}">Restore</button>`
+            : `<button class="${style_btn["btn"]} ${style_btn["btn-danger"]}" data-action="remove" data-id="${p.id}">Remove</button>`
+          }
             </div>
           </td>
         </tr>`
       )
       .join("");
+
+    // Safely insert content as text into each row
+    const contentCells = body.querySelectorAll(`.${style["content-cell"]}`);
+    contentCells.forEach((cell, index) => {
+      const content = state.posts[index]?.content || "";
+      cell.textContent = content;
+      cell.setAttribute("title", content);
+    });
   }
 
   const start = state.total_items === 0 ? 0 : (state.page - 1) * PAGE_SIZE + 1;
@@ -154,11 +160,11 @@ function bind_events(styles) {
     const { action } = btn.dataset;
     if (action === "view") {
       try {
-       const raw = await view_post_details(id);
+        const raw = await view_post_details(id);
         console.log("RAW POST DATA:", raw); // ADD THIS TEMPORARILY
         const post = raw?.result || raw?.data || raw;
         console.log("UNWRAPPED POST:", post); // ADD THIS TEMPORARILY
-console.log("RESULT FIELDS:", JSON.stringify(raw?.result, null, 2));
+        console.log("RESULT FIELDS:", JSON.stringify(raw?.result, null, 2));
         openPostViewer({
           post_id: post.post_id || post.id || id,
           user_name: post.author?.username || post.username,
@@ -166,7 +172,7 @@ console.log("RESULT FIELDS:", JSON.stringify(raw?.result, null, 2));
           caption: post.caption,
           content: post.content,
           photo: post.photo,
-         photo_url: post.photo?.href || post.photo?.url,
+          photo_url: post.photo?.href || post.photo?.url,
           like_count: post.like_count,
           comment_count: post.comment_count,
           created_at: post.created_at,
