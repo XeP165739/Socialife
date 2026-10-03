@@ -56,8 +56,8 @@ export async function getDashboardData() {
 
     // Extract reports payload safely
     const reportsPayload = reportsResponse?.result || reportsResponse?.data || reportsResponse;
-    const rawReports = reportsPayload?.reports
-        ? reportsPayload.reports
+    const rawReports = reportsPayload?.data
+        ? reportsPayload.data
         : Array.isArray(reportsPayload)
             ? reportsPayload
             : [];
